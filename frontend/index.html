@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGN | Natillera La Unión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #eef2ff;
+            --sidebar-bg: #0f172a;
+            --sidebar-text: #94a3b8;
+            --sidebar-active: #818cf8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        /* Sidebar */
+        aside {
+            background: var(--sidebar-bg);
+        }
+
+        .nav-btn {
+            color: var(--sidebar-text);
+            border-radius: 8px;
+            margin: 2px 12px;
+            padding: 10px 14px;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: #e2e8f0;
+        }
+
+        .active-nav {
+            background: rgba(129, 140, 248, 0.15) !important;
+            color: var(--sidebar-active) !important;
+            font-weight: 600;
+        }
+
+        .active-nav i {
+            color: var(--sidebar-active);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f5f9;
+        }
+
+        .card-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* KPI Cards */
+        .kpi-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Inputs */
+        .form-input {
+            width: 100%;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.875rem;
+            color: #1e293b;
+            background: #f8fafc;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.875rem;
+            color: #1e293b;
+            background: #f8fafc;
+            transition: all 0.2s;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .form-select:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        /* Botones */
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border-radius: 10px;
+            padding: 11px 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            border-radius: 10px;
+            padding: 11px 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+            color: white;
+            border-radius: 10px;
+            padding: 11px 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: #64748b;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .btn-sm {
+            padding: 7px 14px;
+            font-size: 0.8rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.15s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-info-sm {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .btn-info-sm:hover {
+            background: #e0e7ff;
+        }
+
+        .btn-danger-sm {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .btn-danger-sm:hover {
+            background: #fee2e2;
+        }
+
+        /* Tabla */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .data-table thead tr {
+            background: #f8fafc;
+        }
+
+        .data-table th {
+            padding: 12px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: #64748b;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .data-table td {
+            padding: 14px 20px;
+            color: #374151;
+            border-bottom: 1px solid #f8fafc;
+        }
+
+        .data-table tbody tr:hover {
+            background: #fafbff;
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-warning {
+            background: #fef9c3;
+            color: #a16207;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        /* Hide */
+        .hide {
+            display: none !important;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 640px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-close {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        /* Alert */
+        #alert-box {
+            border-radius: 12px;
+            font-size: 0.875rem;
+        }
+
+        .page-section {
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden text-gray-800">
+
+    <!-- ====== SIDEBAR ====== -->
+    <aside class="w-64 flex flex-col justify-between flex-shrink-0 hidden md:flex">
+        <!-- Logo -->
+        <div>
+            <div class="px-6 py-6 flex items-center gap-3">
+                <div class="bg-indigo-500 bg-opacity-20 rounded-xl p-2.5">
+                    <i class="fa-solid fa-piggy-bank text-indigo-400 text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-white font-bold text-base leading-tight">SGN La Unión</h1>
+                    <p class="text-indigo-400 text-xs font-medium">Natillera 2026</p>
+                </div>
+            </div>
+            <div class="px-3 mt-2">
+                <p class="text-xs text-slate-500 font-semibold px-3 mb-2 uppercase tracking-widest">Menú</p>
+                <nav class="flex flex-col gap-1">
+                    <button onclick="navigate('dashboard')" id="nav-dashboard"
+                        class="nav-btn flex items-center gap-3 w-full text-left active-nav">
+                        <i class="fa-solid fa-chart-pie w-4"></i><span>Dashboard</span>
+                    </button>
+                    <button onclick="navigate('socios')" id="nav-socios"
+                        class="nav-btn flex items-center gap-3 w-full text-left">
+                        <i class="fa-solid fa-users w-4"></i><span>Socios & Aportes</span>
+                    </button>
+                    <button onclick="navigate('prestamos')" id="nav-prestamos"
+                        class="nav-btn flex items-center gap-3 w-full text-left">
+                        <i class="fa-solid fa-hand-holding-dollar w-4"></i><span>Préstamos</span>
+                    </button>
+                    <button onclick="navigate('actividades')" id="nav-actividades"
+                        class="nav-btn flex items-center gap-3 w-full text-left">
+                        <i class="fa-solid fa-ticket w-4"></i><span>Rifas & Actividades</span>
+                    </button>
+                    <button onclick="navigate('admin')" id="nav-admin"
+                        class="nav-btn flex items-center gap-3 w-full text-left">
+                        <i class="fa-solid fa-sliders w-4"></i><span>Administración</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+        <div class="px-6 py-5 border-t border-slate-800">
+            <p class="text-slate-500 text-xs text-center">&copy; 2026 Natillera App &middot; v2.0</p>
+        </div>
+    </aside>
+
+    <!-- ====== MAIN ====== -->
+    <main class="flex-1 flex flex-col h-screen overflow-y-auto bg-slate-50">
+
+        <!-- Mobile Header -->
+        <header class="bg-slate-900 shadow flex md:hidden items-center justify-between px-5 py-4 z-20">
+            <span class="text-white font-bold text-base flex items-center gap-2"><i
+                    class="fa-solid fa-piggy-bank text-indigo-400"></i> SGN La Unión</span>
+            <div class="flex gap-3 text-slate-400">
+                <button onclick="navigate('dashboard')"><i class="fa-solid fa-chart-pie"></i></button>
+                <button onclick="navigate('socios')"><i class="fa-solid fa-users"></i></button>
+                <button onclick="navigate('prestamos')"><i class="fa-solid fa-hand-holding-dollar"></i></button>
+                <button onclick="navigate('admin')"><i class="fa-solid fa-sliders"></i></button>
+            </div>
+        </header>
+
+        <div class="p-5 md:p-8 space-y-6 max-w-7xl mx-auto w-full">
+
+            <!-- Page Title -->
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800" id="page-title">Dashboard</h2>
+                    <p class="text-slate-500 text-sm mt-1" id="page-subtitle">Resumen consolidado en tiempo real</p>
+                </div>
+                <button onclick="loadDashboard()" class="btn-outline flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right text-xs"></i> Actualizar
+                </button>
+            </div>
+
+            <!-- Alert -->
+            <div id="alert-box" class="hide p-4 border text-sm font-medium"></div>
+
+            <!-- ====== DASHBOARD ====== -->
+            <section id="view-dashboard" class="space-y-6 page-section">
+                <!-- KPIs -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="kpi-card">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
+                                <i class="fa-solid fa-vault text-blue-500"></i>
+                            </div>
+                            <span class="text-sm text-slate-500 font-medium">Total Aportes</span>
+                        </div>
+                        <p id="kpi-aportes" class="text-2xl font-bold text-slate-800">$0</p>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center">
+                                <i class="fa-solid fa-arrow-trend-up text-emerald-500"></i>
+                            </div>
+                            <span class="text-sm text-slate-500 font-medium">Ganancias</span>
+                        </div>
+                        <p id="kpi-intereses" class="text-2xl font-bold text-slate-800">$0</p>
+                        <p class="text-xs text-slate-400 mt-1">Intereses + Actividades</p>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
+                                <i class="fa-solid fa-file-invoice-dollar text-orange-500"></i>
+                            </div>
+                            <span class="text-sm text-slate-500 font-medium">Por Cobrar</span>
+                        </div>
+                        <p id="kpi-prestamos-cobrar" class="text-2xl font-bold text-slate-800">$0</p>
+                        <p class="text-xs text-slate-400 mt-1">Préstamos + intereses pendientes</p>
+                    </div>
+                    <div class="kpi-card"
+                        style="background: linear-gradient(135deg, #4f46e5, #7c3aed); border-color: transparent;">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-white bg-opacity-20 flex items-center justify-center">
+                                <i class="fa-brands fa-cc-mastercard text-white text-lg"></i>
+                            </div>
+                            <span class="text-sm text-indigo-200 font-medium">Saldo Bancolombia</span>
+                        </div>
+                        <p id="kpi-banco" class="text-2xl font-bold text-white">$0</p>
+                    </div>
+                </div>
+
+                <!-- Tables -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="card overflow-hidden">
+                        <div class="card-header">
+                            <div class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center">
+                                <i class="fa-solid fa-crown text-amber-500 text-sm"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-800">Top Participantes</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Cupos</th>
+                                        <th class="text-right">Acumulado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="top-socios-body">
+                                    <tr>
+                                        <td colspan="3" class="text-center text-slate-400 py-6">Cargando...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card overflow-hidden">
+                        <div class="card-header">
+                            <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
+                                <i class="fa-solid fa-clock-rotate-left text-blue-500 text-sm"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-800">Últimos Aportes</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Socio</th>
+                                        <th class="text-right">Monto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="aportes-body">
+                                    <tr>
+                                        <td colspan="3" class="text-center text-slate-400 py-6">Cargando...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== SOCIOS & APORTES ====== -->
+            <section id="view-socios" class="hide space-y-6 page-section">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+                    <!-- Nuevo Participante -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center">
+                                <i class="fa-solid fa-user-plus text-indigo-600 text-sm"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-800">Nuevo Participante</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="form-socio" class="space-y-4">
+                                <div>
+                                    <label class="form-label">Cédula / ID</label>
+                                    <input type="text" id="s_id" required class="form-input"
+                                        placeholder="Ej. 1234567890">
+                                </div>
+                                <div>
+                                    <label class="form-label">Nombre Completo</label>
+                                    <input type="text" id="s_nombre" required class="form-input"
+                                        placeholder="Ej. Juan Pérez">
+                                </div>
+                                <div>
+                                    <label class="form-label">Cupos</label>
+                                    <input type="number" id="s_cupos" value="1" min="1" required class="form-input">
+                                </div>
+                                <button type="submit" class="btn-primary w-full">Registrar Socio</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Registrar Aporte -->
+                    <div class="card lg:col-span-2">
+                        <div class="card-header">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
+                                <i class="fa-solid fa-hand-holding-dollar text-emerald-600 text-sm"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-800">Registrar Aporte</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="form-aporte" class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="form-label">Seleccionar Socio</label>
+                                        <select id="a_socio" required class="form-select"><!-- dinámico --></select>
+                                    </div>
+                                    <div>
+                                        <label class="form-label">Monto ($ COP)</label>
+                                        <input type="number" id="a_monto" min="1000" step="any" required
+                                            class="form-input" placeholder="100000">
+                                    </div>
+                                    <div>
+                                        <label class="form-label">Mes que cubre <span
+                                                class="text-red-400">*</span></label>
+                                        <select id="a_mes" required class="form-select">
+                                            <option value="2026-01">Enero 2026</option>
+                                            <option value="2026-02">Febrero 2026</option>
+                                            <option value="2026-03">Marzo 2026</option>
+                                            <option value="2026-04">Abril 2026</option>
+                                            <option value="2026-05">Mayo 2026</option>
+                                            <option value="2026-06">Junio 2026</option>
+                                            <option value="2026-07">Julio 2026</option>
+                                            <option value="2026-08">Agosto 2026</option>
+                                            <option value="2026-09">Septiembre 2026</option>
+                                            <option value="2026-10">Octubre 2026</option>
+                                            <option value="2026-11">Noviembre 2026</option>
+                                            <option value="2026-12">Diciembre 2026</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="form-label">Fecha de Pago (Opcional)</label>
+                                        <input type="date" id="a_fecha" class="form-input">
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="form-label">Comprobante (Opcional)</label>
+                                        <input type="file" id="a_soporte" accept="image/*,application/pdf"
+                                            class="form-input text-slate-500 py-2">
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-info text-indigo-300"></i>
+                                    Los pagos se permiten entre el día 15 y 5 de cada mes.
+                                </p>
+                                <div class="flex justify-end">
+                                    <button type="submit" class="btn-success">Guardar Aporte</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Directorio de Participantes -->
+                    <div class="card lg:col-span-3 overflow-hidden">
+                        <div class="card-header justify-between flex">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center">
+                                    <i class="fa-solid fa-address-book text-indigo-600 text-sm"></i>
+                                </div>
+                                <h3 class="font-semibold text-slate-800">Directorio y Estado de Cuenta</h3>
+                            </div>
+                            <div class="relative">
+                                <i
+                                    class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="text" id="search-socio" placeholder="Buscar por ID o Nombre..."
+                                    onkeyup="filtrarDirectorio()" class="form-input pl-8 py-2 text-sm w-52">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID / Cédula</th>
+                                        <th>Nombre</th>
+                                        <th class="text-center">Cupos</th>
+                                        <th class="text-right">Ahorro Total</th>
+                                        <th class="text-center">Estado Pago</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="directorio-body">
+                                    <tr>
+                                        <td colspan="5" class="text-center text-slate-400 py-8">Cargando directorio...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== PRÉSTAMOS ====== -->
+            <section id="view-prestamos" class="hide space-y-6 page-section">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <!-- Nuevo Préstamo -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center">
+                                <i class="fa-solid fa-file-invoice-dollar text-amber-600 text-sm"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-800">Nuevo Préstamo</h3>
+                        </div>
+                        <div class="card-body space-y-4">
+                            <form id="form-prestamo" class="space-y-4">
+                                <div>
+                                    <label class="form-label">Nombre del Solicitante</label>
+                                    <input type="text" id="p_solicitante" required class="form-input"
+                                        placeholder="Ej. Juan Pérez">
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                                    <input type="checkbox" id="p_es_socio" class="w-4 h-4 accent-indigo-600">
+                                    <label for="p_es_socio"
+                                        class="text-sm font-medium text-slate-700 cursor-pointer">¿Es socio
+                                        activo?</label>
+                                </div>
+                                <div id="div_p_socio" class="hide">
+                                    <label class="form-label">Socio Avalador</label>
+                                    <select id="p_socio_id" class="form-select"></select>
+                                </div>
+                                <div>
+                                    <label class="form-label">Monto Solicitado ($)</label>
+                                    <input type="number" id="p_monto" min="1000" step="any" required class="form-input"
+                                        placeholder="500000">
+                                </div>
+                                <div>
+                                    <label class="form-label">Fecha (Opcional)</label>
+                                    <input type="date" id="p_fecha" class="form-input">
+                                </div>
+                                <button type="submit" class="btn-warning w-full">Aprobar Préstamo</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Préstamos Activos -->
+                    <div class="card lg:col-span-2 overflow-hidden flex flex-col gap-6">
+                        <div>
+                            <div class="card-header border-b border-slate-100 pb-4 mb-4">
+                                <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center">
+                                    <i class="fa-solid fa-money-check-dollar text-orange-600 text-sm"></i>
+                                </div>
+                                <h3 class="font-semibold text-slate-800">Préstamos Activos</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Solicitante</th>
+                                            <th>Crédito</th>
+                                            <th class="text-center" style="color:#059669">Abonado</th>
+                                            <th>Tasa</th>
+                                            <th class="text-center">Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="prestamos-body">
+                                        <tr>
+                                            <td colspan="6" class="text-center text-slate-400 py-8">Cargando...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Lista de Préstamos Pagados -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <div class="card-header pb-4 mb-4">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
+                                    <i class="fa-solid fa-check-double text-emerald-600 text-sm"></i>
+                                </div>
+                                <h3 class="font-semibold text-slate-800">Préstamos Pagados (Historial)</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="data-table opacity-80">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Solicitante</th>
+                                            <th>Crédito / Total Pagado</th>
+                                            <th>Tasa</th>
+                                            <th class="text-center">Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="prestamos-pagados-body">
+                                        <tr>
+                                            <td colspan="5" class="text-center text-slate-400 py-6">No hay préstamos pagados aún</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== ACTIVIDADES ====== -->
+            <section id="view-actividades" class="hide space-y-6 page-section">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center">
+                                <i class="fa-solid fa-star text-purple-600 text-sm"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-800">Registrar Actividad</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="form-actividad" class="space-y-4">
+                                <div>
+                                    <label class="form-label">Tipo de Actividad</label>
+                                    <select id="r_tipo" required class="form-select" onchange="onTipoActividad()">
+                                        <option value="rifa">🎟️ Rifa</option>
+                                        <option value="paseo">🚌 Paseo</option>
+                                        <option value="actividad">✨ Actividad Varia</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label">Descripción</label>
+                                    <input type="text" id="r_descripcion" required class="form-input"
+                                        placeholder="Ej: Rifa de mercado, Paseo a Cartagena...">
+                                </div>
+                                <div>
+                                    <label class="form-label">Total Recaudado ($)</label>
+                                    <input type="number" id="r_monto" min="0" step="any" required class="form-input"
+                                        placeholder="100000">
+                                </div>
+                                <div>
+                                    <label class="form-label">Fecha (Opcional)</label>
+                                    <input type="date" id="r_fecha" class="form-input">
+                                </div>
+                                <!-- Distribución dinámica -->
+                                <div id="r_dist_box" class="bg-slate-50 rounded-xl p-3 text-sm space-y-1">
+                                    <p class="text-slate-600 font-medium text-xs uppercase tracking-wide mb-2">
+                                        Distribución</p>
+                                    <div class="flex justify-between text-slate-600">
+                                        <span>🏦 Al fondo:</span>
+                                        <span id="r_desc_fondo" class="font-semibold text-emerald-600">50%</span>
+                                    </div>
+                                    <div class="flex justify-between text-slate-600">
+                                        <span>🏆 Al ganador/otros:</span>
+                                        <span id="r_desc_ganador" class="font-semibold text-amber-600">50%</span>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="r_fondo_pct" value="0.5">
+                                <button type="submit" class="btn-primary w-full"
+                                    style="background: linear-gradient(135deg, #7c3aed, #a855f7);">
+                                    <i class="fa-solid fa-plus mr-2"></i>Guardar Actividad
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card lg:col-span-2 overflow-hidden">
+                        <div class="card-header">
+                            <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
+                                <i class="fa-solid fa-list-ul text-blue-600 text-sm"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-800">Historial de Actividades</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Tipo</th>
+                                        <th>Descripción</th>
+                                        <th class="text-right">Recaudado</th>
+                                        <th class="text-right" style="color:#059669">Al Fondo</th>
+                                        <th class="text-right">Ganador/Otros</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="actividades-body">
+                                    <tr>
+                                        <td colspan="6" class="text-center text-slate-400 py-8">Sin actividades</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== ADMINISTRACIÓN ====== -->
+            <section id="view-admin" class="hide space-y-5 page-section">
+
+                <!-- Top action bar -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="generarReporteCompleto()" class="btn-primary flex items-center gap-2">
+                        <i class="fa-solid fa-chart-bar"></i> Generar Informe Completo
+                    </button>
+                    <button onclick="exportarExcel()" class="btn-outline flex items-center gap-2">
+                        <i class="fa-solid fa-file-excel text-emerald-600"></i> Exportar a Excel
+                    </button>
+                </div>
+
+                <!-- Report Placeholder -->
+                <div id="reporte-placeholder" class="card">
+                    <div class="card-body text-center py-12">
+                        <div class="w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fa-solid fa-chart-pie text-3xl text-indigo-400"></i>
+                        </div>
+                        <h3 class="font-semibold text-slate-600 text-lg mb-1">Informe de Estado de la Natillera</h3>
+                        <p class="text-slate-400 text-sm">Presiona "Generar Informe" para ver el estado completo, mora,
+                            préstamos pendientes y proyección de liquidación.</p>
+                    </div>
+                </div>
+
+                <!-- Report Content (hidden until generated) -->
+                <div id="reporte-content" class="hide space-y-5">
+
+                    <!-- Header del reporte -->
+                    <div class="card"
+                        style="background: linear-gradient(135deg, #1e1b4b, #312e81); border-color: transparent;">
+                        <div class="card-body">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-indigo-300 text-sm font-medium mb-1">INFORME OFICIAL</p>
+                                    <h2 class="text-white text-2xl font-bold">📊 Natillera La Unión</h2>
+                                    <p id="rpt_generado" class="text-indigo-300 text-xs mt-1"></p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3 text-right">
+                                    <div>
+                                        <p class="text-indigo-300 text-xs">Socios Activos</p>
+                                        <p id="rpt_total_socios" class="text-white text-xl font-bold">—</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-indigo-300 text-xs">Saldo Disponible</p>
+                                        <p id="rpt_saldo" class="text-emerald-300 text-xl font-bold">—</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-indigo-300 text-xs">En Mora</p>
+                                        <p id="rpt_mora_count" class="text-amber-300 text-xl font-bold">—</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-indigo-300 text-xs">Pendiente en Créditos</p>
+                                        <p id="rpt_creditos" class="text-red-300 text-xl font-bold">—</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estado de Socios + Mora -->
+                    <div class="card overflow-hidden">
+                        <div class="card-header">
+                            <div class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-600 text-sm"></i>
+                            </div>
+                            <h3 class="font-semibold text-slate-800">Estado de Pago por Socio</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Socio</th>
+                                        <th class="text-center">Cupos</th>
+                                        <th class="text-right">Total Aportado</th>
+                                        <th class="text-center">N° Aportes</th>
+                                        <th class="text-center">Último Pago</th>
+                                        <th class="text-center">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rpt_socios_body">
+                                    <tr>
+                                        <td colspan="6" class="text-center py-6 text-slate-400">Esperando informe...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Préstamos Pendientes + Liquidación en 2 columnas -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+                        <!-- Préstamos Activos -->
+                        <div class="card overflow-hidden">
+                            <div class="card-header">
+                                <div class="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center">
+                                    <i class="fa-solid fa-money-bill-transfer text-red-600 text-sm"></i>
+                                </div>
+                                <h3 class="font-semibold text-slate-800">Créditos Pendientes</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Solicitante</th>
+                                            <th class="text-right">Deuda Total</th>
+                                            <th class="text-center">Avance</th>
+                                            <th class="text-right">Pendiente</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rpt_prestamos_body">
+                                        <tr>
+                                            <td colspan="4" class="text-center py-6 text-slate-400">Sin préstamos
+                                                activos</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Proyección Liquidación -->
+                        <div class="card overflow-hidden">
+                            <div class="card-header">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
+                                    <i class="fa-solid fa-sack-dollar text-emerald-600 text-sm"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-slate-800">Proyección de Liquidación</h3>
+                                    <p class="text-xs text-slate-400">Valor estimado por cupo: <strong
+                                            id="rpt_valor_cupo" class="text-emerald-600">—</strong></p>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Socio</th>
+                                            <th class="text-center">Cupos</th>
+                                            <th class="text-right">Aportado</th>
+                                            <th class="text-right" style="color:#059669">Recibiría</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rpt_liquidacion_body">
+                                        <tr>
+                                            <td colspan="4" class="text-center py-6 text-slate-400">Esperando informe...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ====== MODAL: ABONO PRÉSTAMO ====== -->
+    <div id="abono-modal" class="modal-overlay hide">
+        <div class="modal-box" style="max-width:600px">
+            <div class="modal-header">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 flex items-center justify-center">
+                        <i class="fa-solid fa-coins text-emerald-600"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800">Abonos del Préstamo</h3>
+                </div>
+                <button type="button" class="modal-close"
+                    onclick="document.getElementById('abono-modal').classList.add('hide')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body space-y-5">
+                <!-- Form para nuevo abono -->
+                <form id="form-abono" class="space-y-4">
+                    <input type="hidden" id="abono_loan_id">
+                    <div>
+                        <label class="form-label">Titular del Crédito</label>
+                        <input type="text" id="abono_nombre" readonly class="form-input bg-slate-50 cursor-default">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="form-label">Monto a Abonar ($)</label>
+                            <input type="number" id="abono_monto" min="1000" step="any" required class="form-input"
+                                placeholder="Ingrese el monto">
+                        </div>
+                        <div>
+                            <label class="form-label">Fecha (Opcional)</label>
+                            <input type="date" id="abono_fecha" class="form-input">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-success w-full">
+                        <i class="fa-solid fa-check mr-2"></i>Confirmar Abono
+                    </button>
+                </form>
+
+                <!-- Historial de abonos -->
+                <div>
+                    <h4 class="font-semibold text-slate-700 flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-clock-rotate-left text-slate-400 text-sm"></i> Historial de Abonos
+                    </h4>
+                    <div class="overflow-hidden rounded-xl border border-slate-100">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th class="text-right">Monto</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="abonos_history_body">
+                                <tr>
+                                    <td colspan="3" class="text-center py-4 text-slate-400">Sin abonos</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== MODAL: EDITAR ABONO ====== -->
+    <div id="modal-edit-abono" class="fixed inset-0 z-50 hide" style="background:rgba(0,0,0,0.5)">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-5">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-slate-800">📝 Editar Abono</h2>
+                    <button onclick="cerrarEditarAbono()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+                </div>
+                <form id="form-edit-abono" class="space-y-4">
+                    <input type="hidden" id="eab_payment_id">
+                    <input type="hidden" id="eab_loan_id">
+                    <div>
+                        <label class="form-label">Monto ($)</label>
+                        <input type="number" id="eab_monto" min="1000" step="any" required class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">Fecha</label>
+                        <input type="date" id="eab_fecha" class="form-input">
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button type="button" onclick="cerrarEditarAbono()" class="flex-1 py-2 px-4 rounded-xl border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition">Cancelar</button>
+                        <button type="submit" class="flex-1 btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== MODAL: HISTORIAL SOCIO ====== -->
+    <div id="socio-modal" class="modal-overlay hide">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center">
+                        <i class="fa-solid fa-user text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800" id="sm_titulo">Detalles del Socio</h3>
+                        <p class="text-xs text-slate-400" id="sm_id_sub">ID: —</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close"
+                    onclick="document.getElementById('socio-modal').classList.add('hide')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body space-y-5">
+                <!-- Stats Row -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-slate-50 rounded-xl p-4 text-center">
+                        <p class="text-xs text-slate-400 mb-1">Cupos</p>
+                        <p id="sm_cupos" class="text-xl font-bold text-indigo-600">—</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 text-center">
+                        <p class="text-xs text-slate-400 mb-1">Estado</p>
+                        <p id="sm_estado" class="text-sm font-semibold text-slate-700">—</p>
+                    </div>
+                    <div class="bg-emerald-50 rounded-xl p-4 text-center">
+                        <p class="text-xs text-emerald-600 mb-1">Ahorro Total</p>
+                        <p id="sm_total" class="text-lg font-bold text-emerald-600">—</p>
+                    </div>
+                </div>
+
+                <!-- Aportes -->
+                <div>
+                    <h4 class="font-semibold text-slate-700 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-wallet text-indigo-400 text-sm"></i> Historial de Aportes
+                    </h4>
+                    <div class="overflow-hidden rounded-xl border border-slate-100">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mes</th>
+                                    <th>Fecha</th>
+                                    <th class="text-right">Monto</th>
+                                    <th class="text-center">Comprobante</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sm_aportes_body">
+                                <tr>
+                                    <td colspan="5" class="text-center py-6 text-slate-400">Cargando...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL: EDITAR SOCIO ===== -->
+    <div id="modal-edit-socio" class="fixed inset-0 z-50 hide" style="background:rgba(0,0,0,0.5)">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-5">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-slate-800">✏️ Editar Participante</h2>
+                    <button onclick="cerrarEditarSocio()"
+                        class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+                </div>
+                <form id="form-edit-socio" class="space-y-4">
+                    <input type="hidden" id="ed_socio_id">
+                    <div>
+                        <label class="form-label">Nombre Completo</label>
+                        <input type="text" id="ed_socio_nombre" required class="form-input"
+                            placeholder="Nombre del socio">
+                    </div>
+                    <div>
+                        <label class="form-label">Cupos</label>
+                        <input type="number" id="ed_socio_cupos" min="1" required class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">Estado</label>
+                        <select id="ed_socio_estado" class="form-select">
+                            <option value="Activo">Activo</option>
+                            <option value="Retirado">Retirado</option>
+                            <option value="Expulsado">Expulsado</option>
+                        </select>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button type="button" onclick="cerrarEditarSocio()"
+                            class="flex-1 py-2 px-4 rounded-xl border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition">Cancelar</button>
+                        <button type="submit" class="flex-1 btn-primary">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL: EDITAR APORTE ===== -->
+    <div id="modal-edit-aporte" class="fixed inset-0 z-50 hide" style="background:rgba(0,0,0,0.5)">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-5">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-slate-800">📝 Editar Aporte</h2>
+                    <button onclick="cerrarEditarAporte()"
+                        class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+                </div>
+                <form id="form-edit-aporte" class="space-y-4">
+                    <input type="hidden" id="ea_participant_id">
+                    <input type="hidden" id="ea_original_date">
+                    <div>
+                        <label class="form-label">Monto ($)</label>
+                        <input type="number" id="ea_monto" min="1000" step="any" required class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">Mes que cubre</label>
+                        <select id="ea_mes" class="form-select">
+                            <option value="2026-01">Enero 2026</option>
+                            <option value="2026-02">Febrero 2026</option>
+                            <option value="2026-03">Marzo 2026</option>
+                            <option value="2026-04">Abril 2026</option>
+                            <option value="2026-05">Mayo 2026</option>
+                            <option value="2026-06">Junio 2026</option>
+                            <option value="2026-07">Julio 2026</option>
+                            <option value="2026-08">Agosto 2026</option>
+                            <option value="2026-09">Septiembre 2026</option>
+                            <option value="2026-10">Octubre 2026</option>
+                            <option value="2026-11">Noviembre 2026</option>
+                            <option value="2026-12">Diciembre 2026</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Fecha de Pago</label>
+                        <input type="date" id="ea_fecha" class="form-input">
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button type="button" onclick="cerrarEditarAporte()"
+                            class="flex-1 py-2 px-4 rounded-xl border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition">Cancelar</button>
+                        <button type="submit" class="flex-1 btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- ====== MODAL: EDITAR PRÉSTAMO ====== -->
+    <div id="modal-edit-prestamo" class="fixed inset-0 z-50 hide" style="background:rgba(0,0,0,0.5)">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-5">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-slate-800">📝 Editar Préstamo</h2>
+                    <button onclick="cerrarEditarPrestamo()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+                </div>
+                <form id="form-edit-prestamo" class="space-y-4">
+                    <input type="hidden" id="ep_loan_id">
+                    <div>
+                        <label class="form-label">Solicitante</label>
+                        <input type="text" id="ep_solicitante" required class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">Monto ($)</label>
+                        <input type="number" id="ep_monto" min="1000" step="any" required class="form-input">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="form-label">Tasa de Interés</label>
+                            <select id="ep_tasa" class="form-select">
+                                <option value="0.10">10%</option>
+                                <option value="0.15">15%</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Estado</label>
+                            <select id="ep_estado" class="form-select">
+                                <option value="Active">Activo</option>
+                                <option value="Paid">Pagado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button type="button" onclick="cerrarEditarPrestamo()" class="flex-1 py-2 px-4 rounded-xl border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 transition">Cancelar</button>
+                        <button type="submit" class="flex-1 btn-primary">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/frontend/app.js?v=2.1"></script>
+</body>
+
+</html>
